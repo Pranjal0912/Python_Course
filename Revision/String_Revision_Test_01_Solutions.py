@@ -462,7 +462,22 @@ def custom_find(text, sub, start = 0):
 
 # -> First i wrote this crappy code, but I optimized it further 
 
-
+def custom_find(text, sub, start = 0):
+    count = 0
+    # This loop is for iterating through the text starting from the given start index and checking for the substring sub.
+    for i in range(len(text)-len(sub)+1):
+        if count == len(sub):
+            print(i)
+            break
+        # This loop is for iterating over each character in the substring sub and comparing it with the corresponding character in the text.
+        for j in range(len(sub)):
+            if sub[j]==text[i+j]:
+                count+=1 # If the characters match, increment the count and look if the next character in sub also matches the corresponding character in text.
+                continue
+            else:
+                count = 0 # if the characters do not match, reset the count to 0 and break out of the inner loop to check the next starting position in text.
+                break
+                
 
 # Test it with:
 
@@ -472,3 +487,148 @@ custom_find("python", "java")
 
 # For this exercise, assume sub is nonempty and start is a non-negative integer.
 # Explain how your algorithm avoids checking beyond the possible starting positions.
+
+# -> The algorithm avoids checking beyond the possible starting positions by limiting the outer loop to iterate only up to `len(text) - len(sub) + 1`. This ensures that we only check positions where the substring could possibly fit within the text. [This is inline completion by the copilot and i did not write this particular answer, but i think it is correct and makes sense to me so i am keeping it here ]
+
+# Q24. Text transformation with multiple constraints
+# Given:
+
+s = "  hELLO,   wORLD!  pYTHON   is FUN.  "
+
+# Produce exactly:  Hello, World! Python Is Fun.
+
+s = s.strip() # Remove leading and trailing whitespace
+s = s.title() # Capitalize the first letter of each word and make the rest lowercase
+s = s.split() # Split the string into a list of words
+s = " ".join(s) # Join the list of words back into a single string with a single space between each word
+print(s)
+
+# But the above approach usess most of the methods from the notes which is not allowed in this question, so please show me a way to do this without using the methods from the notes, and also without using regular expressions.
+
+s = "  hELLO,   wORLD!  pYTHON   is FUN.  "
+for i in range(len(s)):
+    if s[i] != " ":
+        s = s[i:] # Remove leading whitespace
+        break
+for i in range(len(s)-1, -1, -1):
+    if s[i] != " ":
+        s = s[:i+1] # Remove trailing whitespace
+        break
+
+# Not able to do the rest please help, have i complicated it ?
+
+# Constraints:
+# - Remove unnecessary whitespace at the beginning and end.
+# - Replace every internal run of whitespace with a single space.
+# - Correct the capitalization.
+# - Preserve punctuation.
+# - Do not use regular expressions.
+# - Do not manually hardcode the final result.
+# Try to use methods from your notes as much as possible.
+
+# Explain why your order of operations matters.
+
+# Q25. Find the hidden assumptions
+# A beginner has written the following statements in their Python notes:
+
+# A. If a string contains no non-printable characters,
+#    isprintable() must return True.
+
+# B. islower() returns False if a string contains
+#    spaces, digits, or punctuation.
+
+# C. Slicing with a negative step always requires
+#    explicitly providing start and stop indices.
+
+# D. str.strip("abc") removes the exact substring
+#    "abc" from both ends.
+
+# E. A string method that returns the original text
+#    necessarily returns the same object in memory.
+
+
+# For each statement, determine whether it is always true.
+
+# If false, provide a counterexample and explain the correct rule.
+
+# This question is especially important because it tests whether you understand the caveats rather than simply remembering the wording of notes.
+
+
+# YOU DO THIS ONE PLEASE, I AM TIRED AND NEED A BREAK, I WILL COME BACK TO THIS LATER, I PROMISE
+
+
+# =====Part-D=======
+
+# Challenge 1 — The String Compressor
+
+# Given a string containing letters, compress consecutive repeated characters using their character followed by the number of times they appear.
+
+# Example 1
+# Input:  "aaabbccccdaa"Output: "a3b2c4d1a2"
+
+# Example 2
+# Input:  "abcdef"Output: "a1b1c1d1e1f1"
+
+# Example 3
+# Input:  ""Output: ""
+
+# Requirements
+# - Write compress_string(s) that returns the compressed string.
+# - Preserve the original character order and case.
+# - Treat uppercase and lowercase characters as different.
+# - Do not use itertools.groupby(), regular expressions, or external libraries.
+# - Do not use .count() on the whole string to determine consecutive runs.
+# - Explain your approach and its time/space complexity.
+# Bonus: Write a companion decompress_string(s) function. For this bonus, assume the original characters are letters and each count is a positive integer, possibly containing multiple digits.
+
+s = "aaabbccccdaa"
+
+def compress_string(s):
+
+    new = ""
+    prev = ""
+    count = 0
+    for char in s: # This loop iterates through each character in the input string `s`.
+        if char == prev or prev == "": # This condition checks if the current character is the same as the previous character or if it's the first character (when `prev` is empty)
+            count+=1 # If true, it increments the count of consecutive characters
+            if prev == "": # If it's the first character, it sets `prev` to the current character for the next iteration comparison
+                prev = char
+
+        else:
+            new += prev + str(count) # An else means that the current character is different from the previous one, so we append the previous character and its count to the new string
+            prev = char # Update `prev` to the current character and reset the count to 1 for the next character
+            count = 1
+    new += prev + str(count)  # This has to be added after the loop to account for the last character and its count, which would not be added in the loop since there is no next character to trigger the else condition.
+    return new
+
+new_string = compress_string(s)
+print(new_string)
+
+# Now while doing the problem i felt that had I used a counter controlled loop instead of a for each loop, i could have avoided the prev variable and the code would have been a bit more cleaner, but i am not sure if that would have been a better approach or not, what do you think buddy ? Let me try that approach as well 
+
+s = "aaabbccccdaa"
+
+def compress_string(s):
+    new = "" 
+    count = 0
+    for i in range(len(s)):
+        if i==0:
+            count=1
+        elif s[i]==s[i-1]:
+            count+=1
+        else:
+            new += s[i-1]+str(count)
+            count = 1
+    new += s[-1]+str(count)
+    return new  
+
+new_string = compress_string(s)
+print(new_string)
+
+
+# Like it felt this one was the better approach, but i am not sure if it is actually better or not, what do you think buddy ?
+
+
+
+
+# Didin't feel like doing the bonus one cuz i did not understand the question properly also i am not doing the next question because its not clear with the instructions as to what i have to do 
